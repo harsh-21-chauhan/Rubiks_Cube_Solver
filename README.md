@@ -1,11 +1,54 @@
-# Chrome Extension: Problem Tracker in Popup
+# 🧩 Rubik’s Cube Solver Project
 
-This Chrome Extension allows users to **access and manage problem statements or tasks directly from the extension popup** while browsing any website. Users can:
+A comprehensive C++ Rubik’s Cube solving framework featuring multiple cube representations, advanced solving algorithms (DFS, BFS, IDDFS, and Korf’s IDA*), and pattern database heuristics. This project showcases the practical application of object-oriented programming (OOP), templates, inheritance, operator overloading, and bit-level optimizations.
 
-- **View a list of saved problems** via the popup interface.
-- **Delete individual problems** from the popup.
-- Ensure changes reflect **globally across all websites**.
+---
 
-It is designed to be lightweight, fast, and intuitive—ideal for competitive programmers, students, or anyone who wants to track coding problems or tasks while browsing.
+## Features
 
-This extension uses the Chrome Extension APIs along with local storage to persist data across sessions, enabling seamless cross-site usability.
+### 🧱 Cube Representations
+
+- **3D Array**: `cube[face][row][col]` – intuitive representation for easy visualization.
+- **1D Array**: Linearized array of 54 colors – simple and memory-efficient.
+- **Bitboard**: 6 × 64-bit integers, each encoding a face using 8-bit per sticker for compact storage and fast operations.
+
+### 🧠 Solvers Implemented
+
+- **DFS (Depth-First Search)** – Recursive solver with a maximum depth limit.
+- **BFS (Breadth-First Search)** – Level-order solver that guarantees the shortest solution.
+- **IDDFS (Iterative Deepening DFS)** – Combines the advantages of DFS and BFS through iterative depth expansion.
+- **IDA\*** – Korf’s optimal Rubik’s Cube solver powered by pattern database heuristics.
+
+### 📦 Pattern Database Support
+
+- **Corner Pattern Database**:
+  - 8! × 3⁷ = 88,179,840 total corner configurations.
+  - Stored using a **Nibble Array** (4-bit heuristic value per state).
+  - Indexed through a **Permutation Indexer** for efficient state lookup.
+
+---
+
+## 🔧 OOP & C++ Concepts Used
+
+- **Abstract Base Class**: `RubiksCube` with pure virtual functions for:
+  - All 18 cube moves (F, F’, F2, …)
+  - `print()`, `randomShuffle()`, `isSolved()`
+- **Derived Classes**: Implement different cube representations (1D, 3D, and Bitboard).
+- **Operator Overloading**:
+  - `==` for equality comparison.
+  - `=` for deep copy to avoid shallow copy issues.
+- **Virtual Functions**: Enable polymorphic cube manipulation.
+- **Templates**: Allow generic solvers to work with any cube representation.
+- **Inheritance**:
+  - Solvers and pattern database classes extend generic base classes.
+  - Pattern database implementations inherit from a common abstract base.
+
+---
+
+## 🧠 Cube Model Overview
+
+### ✅ Supported Moves
+
+```text
+F, F', F2, U, U', U2, L, L', L2, D, D', D2, R, R', R2, B, B', B2
+````
